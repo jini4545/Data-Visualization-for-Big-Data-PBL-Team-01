@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="기권율(Abstention Rate) 분석 인터랙티브 데이터 시각화">
+<title>기권율(Abstention Rate) 분석 | Diabetes Data Analysis</title><style>
+:root{--navy:#172c46;--ink:#182230;--muted:#667085;--line:#e5eaf0;--bg:#f5f7fa;--blue:#4778b8;--orange:#df8753;--green:#51a66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1120px)/2))}
+header h1{font-size:clamp(20px,3vw,29px);margin:0 0 5px}header p{margin:0;color:#cbd5e1;font-size:13px}
+main{max-width:1120px;margin:24px auto;padding:0 16px 48px}
+.type-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.type-nav a{white-space:nowrap;text-decoration:none;color:#344054;background:white;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:14px}
+.type-nav a.active{background:var(--navy);color:white;border-color:var(--navy)}
+h2{font-size:22px;margin:14px 0 6px}.intro{color:var(--muted);margin:0 0 18px;font-size:14px;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:650;color:#344054;cursor:pointer}
+.tab[aria-selected=true]{background:#eaf1fb;border-color:#9bb7df;color:#214f87}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 12px rgba(16,24,40,.04)}
+.card h3{font-size:17px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.card img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain;border-radius:8px;background:#fff;cursor:zoom-in}
+.hint{background:#eef4fb;border-left:4px solid #5b8dc7;padding:12px 14px;border-radius:8px;color:#344054;font-size:13px;line-height:1.6;margin:18px 0}
+footer{text-align:center;color:#98a2b3;font-size:12px;margin-top:30px}
+@media(min-width:760px){.card{padding:22px}.card img{max-height:900px}}
+</style></head>
+<body><header><h1>Diabetes Data Analysis</h1><p>Interactive Data Visualization · 당뇨 예측 모델 분석</p></header>
+<main><nav class="type-nav" aria-label="그래프 유형"><a class="active" href="abstention.html">기권율 분석</a><a class="" href="shap-comparison.html">SHAP Comparison</a><a class="" href="shap-summary.html">SHAP Summary</a></nav>
+<h2>기권율(Abstention Rate) 분석</h2><p class="intro">목표 기권율 5%·10%·20% 조건에서 비당뇨, 당뇨 전단계, 당뇨 클래스의 실제 기권율을 비교합니다.</p>
+<div class="hint">목표 기권율에 따라 실제 클래스별 기권율이 어떻게 달라지는지 비교합니다. 각 그래프에는 비당뇨·당뇨 전단계·당뇨 세 클래스가 함께 표시되어 있습니다.</div>
+<div class="tabs" data-group="rate" role="tablist" aria-label="목표 기권율 선택">
+<button class="tab" data-key="5" aria-selected="true">목표 5%</button><button class="tab" data-key="10" aria-selected="false">목표 10%</button><button class="tab" data-key="20" aria-selected="false">목표 20%</button></div>
+<div class="panel active" data-group="rate" data-key="5"><section class="card"><h3>목표 기권율 5%</h3><p>클래스별 실제 기권율</p><img src="images/abstention_5.png" alt="목표 기권율 5퍼센트 클래스별 기권율 그래프"></section></div>
+<div class="panel" data-group="rate" data-key="10"><section class="card"><h3>목표 기권율 10%</h3><p>클래스별 실제 기권율</p><img src="images/abstention_10.png" alt="목표 기권율 10퍼센트 클래스별 기권율 그래프"></section></div>
+<div class="panel" data-group="rate" data-key="20"><section class="card"><h3>목표 기권율 20%</h3><p>클래스별 실제 기권율</p><img src="images/abstention_20.png" alt="목표 기권율 20퍼센트 클래스별 기권율 그래프"></section></div>
+
+<footer>첨부된 분석 그래프를 원본 이미지로 표시합니다.</footer></main><script>
+document.querySelectorAll('.tabs').forEach(group=>{
+ const buttons=[...group.querySelectorAll('.tab')];
+ const panels=[...document.querySelectorAll('.panel[data-group="'+group.dataset.group+'"]')];
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+  panels.forEach(p=>p.classList.toggle('active',p.dataset.key===btn.dataset.key));
+ }));
+});
+document.querySelectorAll('.card img').forEach(img=>img.addEventListener('click',()=>{
+ const w=window.open('','_blank'); if(!w)return;
+ w.document.write('<title>'+img.alt+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="'+img.src+'" alt="'+img.alt+'" style="max-width:100%;max-height:100vh;object-fit:contain"></body>');
+}));
+</script></body></html>
