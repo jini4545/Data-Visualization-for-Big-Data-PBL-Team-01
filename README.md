@@ -190,7 +190,6 @@
 ├── data/
 │   ├── README.md
 │   ├── 01_diabetes_012_health_indicators_BRFSS2015.csv
-│   └── 02_데이터셋 소개.png
 ├── code/
 │   ├── README.md
 │   ├── 01_연구코드.ipynb
